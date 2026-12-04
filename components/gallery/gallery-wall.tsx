@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Work } from '@/lib/data'
 import { cn } from '@/lib/utils'
+import { Lightbox } from './lightbox'
 
 type GalleryWallProps = {
   works: Work[]
@@ -31,6 +32,51 @@ export function GalleryWall({ works, tags, pageSize }: GalleryWallProps) {
   const shown = filtered.slice(0, visibleCount)
   const hasMore = visibleCount < filtered.length
 
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const pushedHistoryRef = useRef(false)
+
+  const workUrl = (id: string) => `?work=${encodeURIComponent(id)}`
+
+  const openWork = (index: number) => {
+    setLightboxIndex(index)
+    window.history.pushState(null, '', workUrl(filtered[index].id))
+    pushedHistoryRef.current = true
+  }
+
+  const navigateWork = (index: number) => {
+    setLightboxIndex(index)
+    window.history.replaceState(null, '', workUrl(filtered[index].id))
+  }
+
+  const closeWork = () => {
+    if (pushedHistoryRef.current) {
+      pushedHistoryRef.current = false
+      window.history.back()
+      return
+    }
+    setLightboxIndex(null)
+    window.history.replaceState(null, '', window.location.pathname)
+  }
+
+  // Lets the phone's back button close the lightbox, and opens a shared ?work= link directly.
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const id = new URLSearchParams(window.location.search).get('work')
+      if (!id) {
+        pushedHistoryRef.current = false
+        setLightboxIndex(null)
+      }
+    }
+    window.addEventListener('popstate', syncFromUrl)
+
+    const initialId = new URLSearchParams(window.location.search).get('work')
+    if (initialId) {
+      const initialIndex = works.findIndex((w) => w.id === initialId)
+      if (initialIndex >= 0) setLightboxIndex(initialIndex)
+    }
+    return () => window.removeEventListener('popstate', syncFromUrl)
+  }, [works])
+
   const tagCounts = useMemo(() => {
     const counts = new Map<string, number>()
     for (const w of works) for (const t of w.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
@@ -38,6 +84,7 @@ export function GalleryWall({ works, tags, pageSize }: GalleryWallProps) {
   }, [works])
 
   const bounce = useCallback(() => {
+    if (document.querySelector('dialog[open]')) return
     const now = Date.now()
     if (now - lastBounceRef.current < BOUNCE_COOLDOWN_MS) return
     lastBounceRef.current = now
@@ -189,15 +236,22 @@ export function GalleryWall({ works, tags, pageSize }: GalleryWallProps) {
             className="clay animate-pop-in mb-3 break-inside-avoid overflow-hidden rounded-[1.25rem] p-1.5 md:mb-4 md:rounded-[1.5rem] md:p-2"
             style={{ animationDelay: `${(i % pageSize) * 60}ms` }}
           >
-            <Image
-              src={work.src}
-              alt={work.title}
-              width={work.width}
-              height={work.height}
-              loading={i < 4 ? 'eager' : 'lazy'}
-              sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw"
-              className="h-auto w-full rounded-[0.95rem] bg-muted md:rounded-[1.1rem]"
-            />
+            <button
+              type="button"
+              onClick={() => openWork(i)}
+              aria-label={`放大查看「${work.title}」`}
+              className="block w-full cursor-zoom-in overflow-hidden rounded-[0.95rem] transition-transform active:scale-[0.97] md:rounded-[1.1rem]"
+            >
+              <Image
+                src={work.src}
+                alt={work.title}
+                width={work.width}
+                height={work.height}
+                loading={i < 4 ? 'eager' : 'lazy'}
+                sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw"
+                className="h-auto w-full bg-muted transition-transform duration-300 md:hover:scale-105"
+              />
+            </button>
             <figcaption className="flex flex-col gap-1.5 px-1.5 pt-2.5 pb-1.5 md:gap-2 md:px-2 md:pt-3 md:pb-2">
               <span className="text-sm font-semibold leading-snug text-pretty md:text-base">
                 {work.title}
@@ -243,6 +297,13 @@ export function GalleryWall({ works, tags, pageSize }: GalleryWallProps) {
           </p>
         </div>
       )}
+
+      <Lightbox
+        works={filtered}
+        index={lightboxIndex}
+        onClose={closeWork}
+        onNavigate={navigateWork}
+      />
     </div>
   )
 }

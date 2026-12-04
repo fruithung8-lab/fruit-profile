@@ -2,7 +2,7 @@
   "imageFolder": "/gallery",
   "pageSize": 6,
   "works": [
-    { "id": "strawberry-cake", "file": "strawberry-cake.png", "title": "草莓奶油蛋糕", "tags": ["甜點", "成人班"] },
-    { "id": "bear", "file": "bear.png", "title": "抱愛心的小熊", "tags": ["動物", "兒童班"] }
+    { "id": "strawberry-cake", "file": "full_happiness.jpg", "title": "滿滿的幸福", "tags": ["老師"] },
+    { "id": "bear", "file": "happness_corner.jpg", "title": "幸福的角落", "tags": ["動物", "老師", "花"] }
   ]
 }

@@ -24,6 +24,7 @@
       "morning": { "hasClass": true, "title": "09:00-11:00" }
     },
     "wed": {
+      "afternoon": { "hasClass": true, "title": "17:00-19:00" },
       "evening": { "hasClass": true, "title": "19:00-21:00" }
     },
     "thu": {

@@ -45,7 +45,7 @@ function DayJumpBar({ schedule }: { schedule: ScheduleData }) {
                     <span key={i} className="size-1.5 rounded-full bg-heart" />
                   ))}
                 </span>
-                <span className="sr-only">{`${day.label}，${count} 堂課`}</span>
+                <span className="sr-only">{`${day.label}，${count} 個時段`}</span>
               </a>
             </li>
           )
@@ -73,7 +73,7 @@ function DayCards({ schedule }: { schedule: ScheduleData }) {
                 {day.label}
               </h2>
               <span className="text-sm text-muted-foreground">
-                {count > 0 ? `${count} 堂課` : '休息日'}
+                {count > 0 ? `${count} 個時段` : '休息日'}
               </span>
             </div>
             <ul className="flex flex-col gap-2">

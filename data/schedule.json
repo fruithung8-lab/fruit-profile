@@ -17,27 +17,28 @@
   ],
   "classes": {
     "mon": {
-      "evening": { "hasClass": true, "title": "成人療癒捏捏" }
+      "afternoon": { "hasClass": true, "title": "16:00-18:00" },
+      "evening": { "hasClass": true, "title": "19:00-21:00" }
     },
     "tue": {
-      "morning": { "hasClass": true, "title": "幼兒小手班" }
+      "morning": { "hasClass": true, "title": "09:00-11:00" }
     },
     "wed": {
-      "afternoon": { "hasClass": true, "title": "兒童創意班" },
-      "evening": { "hasClass": true, "title": "迷你甜點" }
+      "evening": { "hasClass": true, "title": "19:00-21:00" }
     },
     "thu": {
-      "morning": { "hasClass": false }
+      "evening": { "hasClass": true, "title": "19:00-21:00" }
     },
     "fri": {
-      "evening": { "hasClass": true, "title": "成人療癒捏捏" }
+      "afternoon": { "hasClass": true, "title": "15:00-17:00" },
+      "evening": { "hasClass": true, "title": "19:00-21:00" }
     },
     "sat": {
-      "morning": { "hasClass": true, "title": "親子黏土" },
-      "afternoon": { "hasClass": true, "title": "兒童創意班" }
+      "morning": { "hasClass": true, "title": "08:30-10:15、10:15-12:00" },
+      "afternoon": { "hasClass": true, "title": "13:00-15:00、15:00-17:00" }
     },
     "sun": {
-      "morning": { "hasClass": true, "title": "親子黏土" }
+      "afternoon": { "hasClass": true, "title": "14:00-16:00" }
     }
   }
 }

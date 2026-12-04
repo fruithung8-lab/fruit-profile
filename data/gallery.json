@@ -3,14 +3,6 @@
   "pageSize": 6,
   "works": [
     { "id": "strawberry-cake", "file": "strawberry-cake.png", "title": "草莓奶油蛋糕", "tags": ["甜點", "成人班"] },
-    { "id": "bear", "file": "bear.png", "title": "抱愛心的小熊", "tags": ["動物", "兒童班"] },
-    { "id": "bunny", "file": "bunny.png", "title": "害羞小白兔", "tags": ["動物", "親子班"] },
-    { "id": "flower-pot", "file": "flower-pot.png", "title": "粉紅小雛菊盆栽", "tags": ["植物", "成人班"] },
-    { "id": "cupcakes", "file": "cupcakes.png", "title": "櫻桃杯子蛋糕", "tags": ["甜點", "兒童班"] },
-    { "id": "sushi", "file": "sushi.png", "title": "迷你壽司拼盤", "tags": ["食物", "成人班"] },
-    { "id": "donuts", "file": "donuts.png", "title": "甜甜圈疊疊樂", "tags": ["甜點", "親子班"] },
-    { "id": "cactus", "file": "cactus.png", "title": "微笑仙人掌", "tags": ["植物", "兒童班"] },
-    { "id": "cat", "file": "cat.png", "title": "睡午覺的橘貓", "tags": ["動物", "成人班"] },
-    { "id": "star-keychain", "file": "star-keychain.png", "title": "星星彩虹鑰匙圈", "tags": ["吊飾", "親子班"] }
+    { "id": "bear", "file": "bear.png", "title": "抱愛心的小熊", "tags": ["動物", "兒童班"] }
   ]
 }

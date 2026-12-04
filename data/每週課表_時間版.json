@@ -1,0 +1,44 @@
+{
+  "title": "每週課表",
+  "note": "有愛心的時段代表已經開課囉！其他時段可以私訊果子老師預約包班。",
+  "timeSlots": [
+    { "id": "morning", "label": "早上", "start": "09:30", "end": "11:30" },
+    { "id": "afternoon", "label": "下午", "start": "14:00", "end": "16:00" },
+    { "id": "evening", "label": "晚上", "start": "19:00", "end": "21:00" }
+  ],
+  "days": [
+    { "id": "mon", "label": "星期一" },
+    { "id": "tue", "label": "星期二" },
+    { "id": "wed", "label": "星期三" },
+    { "id": "thu", "label": "星期四" },
+    { "id": "fri", "label": "星期五" },
+    { "id": "sat", "label": "星期六" },
+    { "id": "sun", "label": "星期日" }
+  ],
+  "classes": {
+    "mon": {
+      "afternoon": { "hasClass": true, "title": "16:00-18:00" },
+      "evening": { "hasClass": true, "title": "19:00-21:00" }
+    },
+    "tue": {
+      "morning": { "hasClass": true, "title": "09:00-11:00" }
+    },
+    "wed": {
+      "evening": { "hasClass": true, "title": "19:00-21:00" }
+    },
+    "thu": {
+      "evening": { "hasClass": true, "title": "19:00-21:00" }
+    },
+    "fri": {
+      "afternoon": { "hasClass": true, "title": "15:00-17:00" },
+      "evening": { "hasClass": true, "title": "19:00-21:00" }
+    },
+    "sat": {
+      "morning": { "hasClass": true, "title": "08:30-10:15、10:15-12:00" },
+      "afternoon": { "hasClass": true, "title": "13:00-15:00、15:00-17:00" }
+    },
+    "sun": {
+      "afternoon": { "hasClass": true, "title": "14:00-16:00" }
+    }
+  }
+}
